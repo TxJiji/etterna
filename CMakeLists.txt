@@ -24,6 +24,12 @@ project(Etterna
         HOMEPAGE_URL https://github.com/etternagame/etterna/
         LANGUAGES C CXX ASM)
 
+if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
+    list(APPEND CMAKE_PREFIX_PATH /usr/local)
+    include_directories(SYSTEM /usr/local/include)
+    link_directories(/usr/local/lib)
+endif()
+
 ## CMake and Compiler Setup
 set(CMAKE_CXX_STANDARD 20)                                      # Minimum C++ Version
 set(CMAKE_CXX_EXTENSIONS OFF)                                   # True if compiler extensions are necessary. (Changes -std flag)
