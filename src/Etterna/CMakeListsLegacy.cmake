@@ -14,7 +14,7 @@ include(CheckSymbolExists)
 include(CheckCXXSymbolExists)
 
 # Mostly Windows functions.
-check_function_exists(_mkdir HAVE__MKDIR)
+check_symbol_exists(_mkdir "direct.h" HAVE__MKDIR)
 check_cxx_symbol_exists(_snprintf cstdio HAVE__SNPRINTF)
 check_cxx_symbol_exists(stricmp cstring HAVE_STRICMP)
 check_cxx_symbol_exists(_stricmp cstring HAVE__STRICMP)
