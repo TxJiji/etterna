@@ -46,7 +46,7 @@ cmake -DOPENSSL_ROOT_DIR="/usr/local/opt/openssl" -G "Xcode" ..  # macOS
 
 - [CMake](https://cmake.org/download/) (Minimum version 3.14.0) - It is recommended to get this package from the CMake website as many package managers do not have the latest version. Check your package manager before trying.
 - [OpenSSL](https://www.openssl.org/) (Version 1.1.1)
-  - FreeBSD: already installed 
+  - FreeBSD: `already installed`
   - Debian: `apt install libssl-dev`
   - Fedora: `dnf install openssl-devel`
   - Arch: `pacman -S openssl`
@@ -59,9 +59,9 @@ to the SDK's root directory [for CMake to find](https://cmake.org/cmake/help/lat
 
 ### FreeBSD Dependencies
 
-'pkg install libX11 libXrandr curl libGLU mesa-libs libogg pulseaudio jackit'
+'pkg install libX11 libXrandr curl libGLU mesa-libs libogg pulseaudio jackit`
 
-NOTE: while alsa-lib does exist, FreeBSD uses the OSS as their audio drivers and the project does provide support for them, so you can ignore this dependency.`
+**NOTE**: while alsa-lib does exist, FreeBSD uses the OSS as their audio drivers and the project does provide support for them, so you can ignore this dependency.`
 
 ### Linux Dependencies
 
@@ -127,7 +127,7 @@ gclient sync
 gclient runhooks
 ```
 
-NOTE: Currently, Crashpad is unsupported for FreeBSD as depot_tools is not ported. It is disabled by default.
+**NOTE**: Currently, Crashpad is unsupported for FreeBSD. It is disabled by default.
 
 Both configuration and generation stages automatically happen one after the other when using the CLI.
 Start by creating a folder to hold all the output object files, usually called `build`, within the root of the project.
@@ -179,7 +179,8 @@ Users of Linux/FreeBSD be aware that the game builds on the `Debug` target by de
 
 ```bash
 cmake -G "Ninja" ..                                                             # Linux Ninja
-cmake -G "Unix Makefiles" ..                                                    # Linux Makefiles
+cmake -G "Unix Makefiles" ..                            
+# Linux Makefiles
 cmake -G "Visual Studio 16 2019" -A Win32 ..                                    # 32bit Windows
 cmake -G "Visual Studio 16 2019" -A x64 ..                                      # 64bit Windows
 cmake -DOPENSSL_ROOT_DIR="/usr/local/opt/openssl" -G "Xcode" ..                 # macOS Xcode
