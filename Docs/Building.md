@@ -7,6 +7,7 @@ Interested in contributing to Etterna? This guide is the place to start!
 - [Getting Started](#getting-started)
 - [Quick Start](#quick-start)
 - [Universal Dependencies](#universal-dependencies)
+  - [FreeBSD Dependencies](#linux-dependencies) 
   - [Linux Dependencies](#linux-dependencies)
   - [Pop_OS! Notes](#pop_os-notes)
   - [Windows Dependencies](#windows-dependencies)
@@ -45,6 +46,7 @@ cmake -DOPENSSL_ROOT_DIR="/usr/local/opt/openssl" -G "Xcode" ..  # macOS
 
 - [CMake](https://cmake.org/download/) (Minimum version 3.14.0) - It is recommended to get this package from the CMake website as many package managers do not have the latest version. Check your package manager before trying.
 - [OpenSSL](https://www.openssl.org/) (Version 1.1.1)
+  - FreeBSD: already installed 
   - Debian: `apt install libssl-dev`
   - Fedora: `dnf install openssl-devel`
   - Arch: `pacman -S openssl`
@@ -54,6 +56,12 @@ cmake -DOPENSSL_ROOT_DIR="/usr/local/opt/openssl" -G "Xcode" ..  # macOS
 - [depot_tools](https://dev.chromium.org/developers/how-tos/install-depot-tools) - Installation is platform specific. To skip installing this, follow the relevant instructions in [CLI Project Generation](CLI-Project-Generation).
 - [Vulkan SDK](https://vulkan.lunarg.com/sdk/home) - note that you might need to set the `VULKAN_SDK` environment variable
 to the SDK's root directory [for CMake to find](https://cmake.org/cmake/help/latest/module/FindVulkan.html#hints).
+
+### FreeBSD Dependencies
+
+'pkg install libX11 libXrandr curl libGLU mesa-libs libogg pulseaudio jackit'
+
+NOTE: while alsa-lib does exist, FreeBSD uses the OSS as their audio drivers and the project does provide support for them, so you can ignore this dependency.`
 
 ### Linux Dependencies
 
@@ -119,6 +127,8 @@ gclient sync
 gclient runhooks
 ```
 
+NOTE: Currently, Crashpad is unsupported for FreeBSD as depot_tools is not ported. It is disabled by default.
+
 Both configuration and generation stages automatically happen one after the other when using the CLI.
 Start by creating a folder to hold all the output object files, usually called `build`, within the root of the project.
 
@@ -153,12 +163,12 @@ We actively support the following CMake generators
 For the `OPENSSL_ROOT_DIR` parameter, set the directory for where ever the openssl root directory is located. Here are possible options
 
 - macOS: `/usr/local/opt/openssl` or otherwise depending on your setup (if you're using HomeBrew, MacPorts or installed in from source)
-- Linux: This parameter is not necessary on linux. (CMake can find it on it's own)
+- Linux/FreeBSD: This parameter is not necessary. (CMake can find it on it's own)
 - Windows: CMake writes files to find the version of OpenSSL linked above. If that version is installed, it should not be necessary to specify this variable (unless you have OpenSSL installed in a non-standard location, in which case, you should set OPENSSL_ROOT_DIR to that location)
 
 Users building without Crashpad may choose to add the `-DWITH_CRASHPAD=OFF` option at the beginning of the command.
 
-Users of Linux be aware that the game builds on the `Debug` target by default. Here are better alternatives:
+Users of Linux/FreeBSD be aware that the game builds on the `Debug` target by default. Here are better alternatives:
 
 - `-DCMAKE_BUILD_TYPE=Release` - Builds Release binary with no symbols, normal optimization.
 - `-DCMAKE_BUILD_TYPE=RelWithDebInfo` - Builds Release binary with symbols, useful for debugging if any issues arise, almost same as Release otherwise.
@@ -190,7 +200,7 @@ In order to compile properly, you will want to make your CMake-GUI look similar 
 
 ![CMake Generation Window](images/cmake-gui-01.png "CMake Generation Window")
 
-**NOTE**: Setting `OPENSSL_ROOT_DIR` is unnecessary for linux users as CMake will find the location of OpenSSL on it's own.
+**NOTE**: Setting `OPENSSL_ROOT_DIR` is unnecessary for linux and freeBSD users as CMake will find the location of OpenSSL on it's own.
 
 ![CMake Add Cache Entry Window](images/cmake-gui-02.png "CMake Add Cache Entry Window")
 
@@ -210,6 +220,7 @@ The ninja command used is exactly the same across all operating systems. It shou
 
 To install ninja, use one of the following commands
 
+- FreeBSD: `pkg install ninja`
 - Debian: `apt install ninja-build`
 - Fedora: `dnf install ninja-build`
 - Arch: `pacman -S ninja`
@@ -218,7 +229,7 @@ To install ninja, use one of the following commands
 
 To start compiling, run the cmake command with the Ninja generator, then run `ninja`.
 
-### Linux
+### Linux / FreeBSD
 
 Run `make` or `ninja` corresponding to the CMake generator you used.
 
