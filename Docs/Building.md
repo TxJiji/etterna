@@ -18,6 +18,7 @@ Interested in contributing to Etterna? This guide is the place to start!
 - [Compiling](#compiling)
   - [Ninja](#ninja)
   - [Linux](#linux)
+  - [FreeBSD](#freebsd)
   - [macOS](#macos)
   - [Windows](#windows)
 - [Distribution](#distribution)
@@ -59,9 +60,9 @@ to the SDK's root directory [for CMake to find](https://cmake.org/cmake/help/lat
 
 ### FreeBSD Dependencies
 
-'pkg install libX11 libXrandr curl libGLU mesa-libs libogg pulseaudio jackit`
+`pkg install libX11 libXrandr curl libGLU mesa-libs libogg`
 
-**NOTE**: while alsa-lib does exist, FreeBSD uses the OSS as their audio drivers and the project does provide support for them, so you can ignore this dependency.`
+**NOTE**: while alsa-lib, pulseaudio and jackit does exist as linux dependencies, FreeBSD uses the OSS as their audio drivers and the project does provide support for them, so you can ignore them entirely.
 
 ### Linux Dependencies
 
@@ -127,8 +128,6 @@ gclient sync
 gclient runhooks
 ```
 
-**NOTE**: Currently, Crashpad is unsupported for FreeBSD. It is disabled by default.
-
 Both configuration and generation stages automatically happen one after the other when using the CLI.
 Start by creating a folder to hold all the output object files, usually called `build`, within the root of the project.
 
@@ -157,7 +156,7 @@ cmake -DOPENSSL_ROOT_DIR="SSL_DIRECTORY" -DWITH_CRASHPAD=OFF -G "GENERATOR" -A "
 We actively support the following CMake generators
 
 - macOS: `Ninja`, `Xcode`, `Unix Makefiles`
-- Linux: `Ninja`, `Unix Makefiles`
+- Linux/FreeBSD: `Ninja`, `Unix Makefiles`
 - Windows: `Ninja`, `Visual Studio 16 2019`, `Visual Studio 17 2022`
 
 For the `OPENSSL_ROOT_DIR` parameter, set the directory for where ever the openssl root directory is located. Here are possible options
@@ -173,21 +172,25 @@ Users of Linux/FreeBSD be aware that the game builds on the `Debug` target by de
 - `-DCMAKE_BUILD_TYPE=Release` - Builds Release binary with no symbols, normal optimization.
 - `-DCMAKE_BUILD_TYPE=RelWithDebInfo` - Builds Release binary with symbols, useful for debugging if any issues arise, almost same as Release otherwise.
 
+#### FreeBSD Notes
+Currently, Crashpad is untested for FreeBSD, and it is highly recommended that you disable it via -DWITH_CRASHPAD=OFF. This is the only option that you need to run with cmake.
+
+Discord SDK is unsupported for obvious reasons (closed-source; no binaries for FreeBSD).
+
 #### Sample CMake Commands
 
 **⚠️ Note**: You likely want to include `-DCMAKE_BUILD_TYPE=Release` when running `cmake`. This results in a smaller build that will often perform much better.
 
 ```bash
-cmake -G "Ninja" ..                                                             # Linux Ninja
-cmake -G "Unix Makefiles" ..                            
-# Linux Makefiles
+cmake -G "Ninja" ..                                                             # Linux/FreeBSD Ninja
+cmake -G "Unix Makefiles" ..                            						# Linux/FreeBSD Makefiles
 cmake -G "Visual Studio 16 2019" -A Win32 ..                                    # 32bit Windows
 cmake -G "Visual Studio 16 2019" -A x64 ..                                      # 64bit Windows
 cmake -DOPENSSL_ROOT_DIR="/usr/local/opt/openssl" -G "Xcode" ..                 # macOS Xcode
 cmake -DOPENSSL_ROOT_DIR="/usr/local/opt/openssl" -G "Ninja" ..                 # macOS Ninja
 cmake -DOPENSSL_ROOT_DIR="/usr/local/opt/openssl" -G "Unix Makefiles" ..        # macOS Makefiles
 cmake -DWITH_CRASHPAD=OFF -G "Visual Studio 16 2019" -A x64 ..                  # Without Crashpad - 64bit Windows
-cmake -DCMAKE_BUILD_TYPE=Release -G "Ninja" ..                                  # Release Configuration - Linux Ninja
+cmake -DCMAKE_BUILD_TYPE=Release -G "Ninja" ..                                  # Release Configuration - Linux/FreeBSD Ninja
 cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo -G "Ninja" ..                           # Release + Debug Symbols - Linux Ninja
 ```
 
@@ -230,7 +233,11 @@ To install ninja, use one of the following commands
 
 To start compiling, run the cmake command with the Ninja generator, then run `ninja`.
 
-### Linux / FreeBSD
+### FreeBSD
+
+Same thing as Linux, run `make` or `ninja`.
+
+### Linux
 
 Run `make` or `ninja` corresponding to the CMake generator you used.
 
