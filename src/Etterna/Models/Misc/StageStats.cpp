@@ -110,9 +110,12 @@ getMachineName() -> std::string
 #include <sys/types.h>
 #include <sys/ioctl.h>
 
-#ifdef __APPLE__
+#if defined(__APPLE__) || defined(__FreeBSD__)
 #include <sys/types.h>
 #include <sys/socket.h>
+#include <sys/ioctl.h>
+#include <sys/sockio.h>
+#include <net/if.h>
 #include <net/if_dl.h>
 #include <ifaddrs.h>
 #include <net/if_types.h>
@@ -145,7 +148,7 @@ getMacHash(uint16_t& mac1, uint16_t& mac2)
 	mac1 = 0;
 	mac2 = 0;
 
-#ifdef __APPLE__
+#if defined(__APPLE__) || defined(__FreeBSD__)
 
 	struct ifaddrs* ifaphead;
 	if (getifaddrs(&ifaphead) != 0)
@@ -235,7 +238,7 @@ getCpuHash()
 	return val;
 }
 
-#else  // !DARWIN
+#else  // !DARWIN && FREEBSD
 
 #if defined(__x86_64__) || defined(__i386__)
 
