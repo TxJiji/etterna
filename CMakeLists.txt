@@ -24,10 +24,20 @@ project(Etterna
         HOMEPAGE_URL https://github.com/etternagame/etterna/
         LANGUAGES C CXX ASM)
 
+# FreeBSD Compability
 if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
+    set(FREEBSD TRUE)
+endif()
+
+if(FREEBSD)
     list(APPEND CMAKE_PREFIX_PATH /usr/local)
     include_directories(SYSTEM /usr/local/include)
     link_directories(/usr/local/lib)
+
+    # Disable FreeBSD libc++'s runtime checks
+    # This is because of std::clamp function returning SIGILL
+    # when it has an out-of-bound arguments).
+    add_compile_definitions(_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_NONE)
 endif()
 
 ## CMake and Compiler Setup
@@ -53,8 +63,14 @@ set(WITH_VULKAN TRUE CACHE BOOL "Compile Vulkan support (Requires Vulkan SDK to 
 set(WITH_VULKAN_LINUX_EXTRAS FALSE CACHE BOOL "Link additional Vulkan dependencies (fix for some Linux distros)")
 
 # Discord doesn't seem to provide Linux arm64 binaries...
+# (Neither does provide for FreeBSD)
 set(SUPPORT_DISCORD_SDK ON)
 if(UNIX AND NOT APPLE)
+    if(FREEBSD)
+	message(WARNING "Discord Social SDK not supported for this platform")
+        set(SUPPORT_DISCORD_SDK OFF)
+    endif()
+
     string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" _proc)
     if(_proc MATCHES "^(arm64|aarch64)$")
         message(WARNING "Discord Social SDK not supported for this platform")
