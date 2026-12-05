@@ -34,9 +34,9 @@ if(FREEBSD)
     include_directories(SYSTEM /usr/local/include)
     link_directories(/usr/local/lib)
 
-    # Disable FreeBSD libc++'s runtime checks
+    # Disable FreeBSD libc++'s runtime checks to match linux.
     # This is because of std::clamp function returning SIGILL
-    # when it has an out-of-bound arguments).
+    # when the arguments are out of bounds.
     add_compile_definitions(_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_NONE)
 endif()
 
