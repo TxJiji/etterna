@@ -659,6 +659,10 @@ ResetGlobalOffset()
 }
 
 // DebugLines
+#ifdef MACHINE
+#undef MACHINE
+#endif
+
 static LocalizedString AUTO_PLAY("ScreenDebugOverlay", "AutoPlay");
 static LocalizedString ASSIST("ScreenDebugOverlay", "Assist");
 static LocalizedString AUTOSYNC("ScreenDebugOverlay", "Autosync");
